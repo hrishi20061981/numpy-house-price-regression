@@ -38,8 +38,15 @@ def compute_iqr_bounds(X, k=1.5):
     upper = q2 + iqr*k
     return lower,upper
 
-# Step 3 - clip_columns (not yet solved)
-# TODO: implement
+# Step 3 - clip_columns
+import numpy as np
+
+
+def clip_columns(X, lower, upper):
+  X_arr = np.asarray(X)
+  low_arr = np.asarray(lower)
+  high_arr = np.asarray(upper)
+  return np.clip(X_arr, low_arr, high_arr)
 
 # Step 4 - make_ratio_feature (not yet solved)
 # TODO: implement
