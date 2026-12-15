@@ -64,8 +64,14 @@ def append_column(X, col):
     col_arr = np.asarray(col, dtype=float).reshape(-1, 1)  # shape (N,) -> (N, 1)
     return np.concatenate((X_arr, col_arr), axis=1)
 
-# Step 6 - one_hot_encode (not yet solved)
-# TODO: implement
+# Step 6 - one_hot_encode
+import numpy as np
+
+
+def one_hot_encode(labels):
+    labels_arr = np.asarray(labels)
+    unique_vals, inverse_indices = np.unique(labels_arr, return_inverse=True)
+    return np.eye(len(unique_vals), dtype=float)[inverse_indices]
 
 # Step 7 - fit_standardizer (not yet solved)
 # TODO: implement
