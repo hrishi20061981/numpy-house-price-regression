@@ -172,8 +172,14 @@ def root_mean_squared_error(y_true, y_pred):
     y_pred = np.asarray(y_pred)
     return float(np.sqrt(np.mean(np.square(y_true-y_pred))))
 
-# Step 17 - r_squared (not yet solved)
-# TODO: implement
+# Step 17 - r_squared
+def r_squared(y_true, y_pred):
+    # TODO: Compute R^2 = 1 - SS_res/SS_tot (return 0.0 if SS_tot is 0)...
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    ss_res = np.mean(np.square(y_true-y_pred))
+    ss_tot = np.mean(np.square(y_true-np.mean(y_pred)))
+    return 0.0 if ss_tot == 0 else (1-ss_res/ss_tot)
 
 # Step 18 - residual_summary (not yet solved)
 # TODO: implement
