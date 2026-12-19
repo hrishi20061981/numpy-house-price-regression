@@ -214,8 +214,20 @@ def prepare_cleaned_features(X, iqr_k=1.5):
     lower,upper = compute_iqr_bounds(X,iqr_k)
     return clip_columns(X,lower,upper)
 
-# Step 20 - assemble_feature_matrix (not yet solved)
-# TODO: implement
+# Step 20 - assemble_feature_matrix
+import numpy as np
+
+
+def assemble_feature_matrix(X_num, ratio_num_idx, ratio_den_idx, cat_labels=None):
+    X_num = np.asarray(X_num)
+    numerator = X_num[:,ratio_num_idx]
+    denominator = X_num[:,ratio_den_idx]
+    ratio_colm = make_ratio_feature(numerator,denominator,eps = 1e-08)
+    table = append_column(X_num,ratio_colm)
+    if cat_labels is not None:
+        cat_block = one_hot_encode(cat_labels)
+        table = np.hstack((table,cat_block))
+    return table
 
 # Step 21 - make_train_val_test (not yet solved)
 # TODO: implement
