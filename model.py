@@ -181,8 +181,22 @@ def r_squared(y_true, y_pred):
     ss_tot = np.mean(np.square(y_true-np.mean(y_pred)))
     return 0.0 if ss_tot == 0 else (1-ss_res/ss_tot)
 
-# Step 18 - residual_summary (not yet solved)
-# TODO: implement
+# Step 18 - residual_summary
+import numpy as np
+
+
+def residual_summary(y_true, y_pred):
+    # TODO: Return a compact dict summarizing prediction residuals...
+    y_true = np.asarray(y_true, dtype=float)
+    y_pred = np.asarray(y_pred, dtype=float)
+
+    r = y_true - y_pred
+
+    return {
+        "mean": float(np.mean(r)),
+        "std": float(np.std(r)),
+        "median_abs": float(np.median(np.abs(r))),
+    }
 
 # Step 19 - prepare_cleaned_features (not yet solved)
 # TODO: implement
