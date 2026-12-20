@@ -129,16 +129,9 @@ def subset_xy(X, y, indices):
     return X[indices],y[indices]
 
 # Step 13 - ols_fit
-import numpy as np
-
-
 def ols_fit(X, y):
-    # TODO: return the ordinary-least-squares weight vector for a linear model.
-    X = np.asarray(X, dtype=float)
-    y = np.asarray(y, dtype=float)
-    A = X.T @ X
-    B = X.T @ y
-    return np.linalg.solve(A, B)
+    theta = np.linalg.lstsq(X, y, rcond=None)[0]
+    return theta
 
 # Step 14 - ols_predict
 def ols_predict(X, theta):
@@ -283,6 +276,51 @@ def evaluate_predictions(y_true, y_pred):
         "residual_summary": res_summary,
     }
 
-# Step 24 - house_price_pipeline (not yet solved)
-# TODO: implement
+# Step 24 - house_price_pipeline
+def house_price_pipeline(
+    X, y, ratio_num_idx, ratio_den_idx, cat_labels=None,
+    train_ratio=0.7, val_ratio=0.15, seed=42, iqr_k=1.5
+):
+    # 1. Clean numerical features
+    X_clean = prepare_cleaned_features(X, iqr_k)
+
+    # 2. Feature engineering (ratio + optional one-hot encoding)
+    X_features = assemble_feature_matrix(
+        X_clean, ratio_num_idx, ratio_den_idx, cat_labels
+    )
+
+    # 3. Split into train, validation and test
+    splits = make_train_val_test(
+        X_features, y, train_ratio, val_ratio, seed
+    )
+
+    # 4. Standardize features and add bias column
+    std_splits, mean, std = standardize_and_add_bias(splits)
+
+    # 5. Fit linear regression using training data
+    theta = ols_fit(
+        std_splits["X_train"],
+        std_splits["y_train"]
+    )
+
+    # 6. Predict validation and test targets
+    y_val_pred = ols_predict(std_splits["X_val"], theta)
+    y_test_pred = ols_predict(std_splits["X_test"], theta)
+
+    # 7. Evaluate both predictions
+    val_metrics = evaluate_predictions(
+        std_splits["y_val"], y_val_pred
+    )
+
+    test_metrics = evaluate_predictions(
+        std_splits["y_test"], y_test_pred
+    )
+
+    return {
+        "theta": theta,
+        "y_test": std_splits["y_test"],
+        "y_test_pred": y_test_pred,
+        "test_metrics": test_metrics,
+        "val_metrics": val_metrics
+    }
 
